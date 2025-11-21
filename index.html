@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>India Air Quality Index - 3D Visualization</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div id="header">
+      <h1>🌍 India Air Quality Index Visualization</h1>
+      <p>
+        Real-time 3D visualization of air pollution across major Indian cities
+      </p>
+    </div>
+
+    <div id="container">
+      <!-- 3D Visualization Canvas -->
+      <div id="canvas-container">
+        <canvas id="threejs-canvas"></canvas>
+        <div id="loading">Loading visualization...</div>
+      </div>
+
+      <!-- Control Panel -->
+      <div id="control-panel">
+        <h3>Time Control</h3>
+        <div class="control-group">
+          <label for="time-slider">Time of Day:</label>
+          <input
+            type="range"
+            id="time-slider"
+            min="0"
+            max="23"
+            value="12"
+            step="1"
+          />
+          <span id="time-display">12:00</span>
+        </div>
+        <button id="animate-btn">▶ Play Animation</button>
+
+        <h3>AQI Legend</h3>
+        <div class="legend">
+          <div class="legend-item">
+            <span class="color-box" style="background: #00e400"></span> Good
+            (0-50)
+          </div>
+          <div class="legend-item">
+            <span class="color-box" style="background: #ffff00"></span> Moderate
+            (51-100)
+          </div>
+          <div class="legend-item">
+            <span class="color-box" style="background: #ff7e00"></span>
+            Unhealthy for Sensitive (101-150)
+          </div>
+          <div class="legend-item">
+            <span class="color-box" style="background: #ff0000"></span>
+            Unhealthy (151-200)
+          </div>
+          <div class="legend-item">
+            <span class="color-box" style="background: #8f3f97"></span> Very
+            Unhealthy (201-300)
+          </div>
+          <div class="legend-item">
+            <span class="color-box" style="background: #7e0023"></span>
+            Hazardous (301+)
+          </div>
+        </div>
+
+        <h3>Instructions</h3>
+        <ul class="instructions">
+          <li>🖱️ Click and drag to rotate</li>
+          <li>🔍 Scroll to zoom</li>
+          <li>👆 Click city for details</li>
+        </ul>
+      </div>
+
+      <!-- Info Panel -->
+      <div id="info-panel" class="hidden">
+        <button id="close-info">✕</button>
+        <h2 id="city-name">City Name</h2>
+        <div id="aqi-display">
+          <span class="aqi-value" id="aqi-value">0</span>
+          <span class="aqi-category" id="aqi-category">Category</span>
+        </div>
+        <div id="pollutants">
+          <h3>Pollutant Levels</h3>
+          <div class="pollutant-grid" id="pollutant-grid"></div>
+        </div>
+        <div id="health-advice">
+          <h3>Health Advisory</h3>
+          <p id="advice-text"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Charts Section -->
+    <div id="charts-section">
+      <div class="chart-container">
+        <h3>AQI Trends (24 Hours)</h3>
+        <canvas id="trend-chart"></canvas>
+      </div>
+      <div class="chart-container">
+        <h3>City Comparison</h3>
+        <canvas id="comparison-chart"></canvas>
+      </div>
+      <div class="chart-container">
+        <h3>Pollutant Breakdown</h3>
+        <canvas id="radar-chart"></canvas>
+      </div>
+    </div>
+
+    <div id="footer">
+      <h3>Social Impact & Real-World Applications</h3>
+      <div class="impact-grid">
+        <div class="impact-item">
+          <strong>🏃 Daily Health Decisions</strong>
+          <p>
+            Citizens can plan outdoor activities based on real-time AQI levels
+          </p>
+        </div>
+        <div class="impact-item">
+          <strong>👶 Child Safety</strong>
+          <p>Parents can protect children from harmful pollution exposure</p>
+        </div>
+        <div class="impact-item">
+          <strong>🏙️ Urban Planning</strong>
+          <p>
+            City planners identify pollution hotspots for targeted interventions
+          </p>
+        </div>
+        <div class="impact-item">
+          <strong>📊 Policy Making</strong>
+          <p>
+            Government can track pollution trends and measure policy
+            effectiveness
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
+
+    <!-- Application Scripts -->
+    <script src="js/data.js"></script>
+    <script src="js/scene.js"></script>
+    <script src="js/visualization.js"></script>
+    <script src="js/charts.js"></script>
+  </body>
+</html>
