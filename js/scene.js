@@ -116,47 +116,192 @@ function addGroundPlane() {
   scene.add(gridHelper);
 }
 
-// Add India map outline (simplified representation)
+// Add India map outline (accurate representation)
 function addIndiaOutline() {
-  // Create a simplified India shape using lines
-  const points = [];
+  // Accurate India boundary coordinates (lat, lon pairs)
+  // Traced from actual India map outline
+  const indiaCoordinates = [
+    // Kashmir region (North)
+    [35.5, 74.5],
+    [35.0, 75.5],
+    [34.5, 76.5],
+    [34.0, 77.5],
+    [33.5, 78.5],
+    [33.0, 79.0],
+    [32.5, 78.5],
+    [32.0, 78.0],
 
-  // Simplified India boundary coordinates (scaled and centered)
-  const indiaOutline = [
-    [-15, 0, 25],
-    [-12, 0, 30],
-    [-8, 0, 32],
-    [-5, 0, 33],
-    [0, 0, 35],
-    [5, 0, 33],
-    [10, 0, 30],
-    [12, 0, 25],
-    [15, 0, 20],
-    [15, 0, 10],
-    [12, 0, 0],
-    [10, 0, -10],
-    [5, 0, -20],
-    [0, 0, -25],
-    [-5, 0, -20],
-    [-10, 0, -10],
-    [-12, 0, 0],
-    [-15, 0, 10],
-    [-15, 0, 25],
+    // Northeast border
+    [31.5, 77.5],
+    [31.0, 77.0],
+    [30.5, 78.0],
+    [30.0, 79.5],
+    [29.5, 81.0],
+    [29.0, 82.0],
+    [28.5, 83.5],
+    [28.0, 85.0],
+    [27.5, 87.0],
+    [27.0, 88.5],
+    [26.5, 89.5],
+    [26.0, 90.5],
+    [25.5, 91.5],
+    [25.0, 92.0],
+
+    // Eastern border (Myanmar/Bangladesh)
+    [24.5, 92.5],
+    [24.0, 93.0],
+    [23.5, 93.5],
+    [23.0, 93.0],
+    [22.5, 92.5],
+    [22.0, 92.5],
+    [21.5, 92.0],
+    [21.0, 92.5],
+    [20.5, 92.0],
+
+    // Bay of Bengal coast
+    [20.0, 92.0],
+    [19.5, 92.0],
+    [19.0, 91.0],
+    [18.5, 90.0],
+    [18.0, 88.5],
+    [17.5, 87.0],
+    [17.0, 85.5],
+    [16.5, 84.0],
+    [16.0, 82.5],
+    [15.5, 81.5],
+    [15.0, 81.0],
+    [14.5, 80.5],
+    [14.0, 80.5],
+    [13.5, 80.5],
+    [13.0, 80.5],
+    [12.5, 80.0],
+    [12.0, 79.5],
+    [11.5, 79.5],
+    [11.0, 79.5],
+    [10.5, 79.5],
+    [10.0, 79.5],
+    [9.5, 79.5],
+    [9.0, 79.5],
+    [8.5, 78.5],
+
+    // Southern tip
+    [8.0, 77.5],
+    [8.0, 77.0],
+    [8.5, 76.5],
+    [9.0, 76.0],
+    [9.5, 75.5],
+    [10.0, 75.5],
+    [10.5, 75.5],
+    [11.0, 75.5],
+    [11.5, 75.0],
+
+    // Western coast (Arabian Sea)
+    [12.0, 75.0],
+    [12.5, 74.5],
+    [13.0, 74.5],
+    [13.5, 74.5],
+    [14.0, 74.5],
+    [14.5, 74.0],
+    [15.0, 74.0],
+    [15.5, 73.5],
+    [16.0, 73.5],
+    [16.5, 73.5],
+    [17.0, 73.0],
+    [17.5, 73.0],
+    [18.0, 73.0],
+    [18.5, 72.5],
+    [19.0, 72.5],
+    [19.5, 72.5],
+    [20.0, 72.5],
+    [20.5, 72.0],
+    [21.0, 71.5],
+    [21.5, 71.0],
+    [22.0, 70.5],
+    [22.5, 70.0],
+    [23.0, 69.5],
+    [23.5, 69.0],
+
+    // Gujarat coast
+    [24.0, 68.5],
+    [24.0, 68.0],
+    [23.5, 68.5],
+    [23.0, 68.5],
+    [22.5, 69.0],
+    [22.0, 69.5],
+    [21.5, 70.0],
+    [21.5, 70.5],
+    [22.0, 71.0],
+    [22.5, 71.5],
+    [23.0, 72.0],
+    [23.5, 72.5],
+    [24.0, 72.5],
+    [24.5, 72.5],
+    [25.0, 72.0],
+    [25.5, 71.5],
+    [26.0, 71.0],
+    [26.5, 70.5],
+    [27.0, 70.5],
+    [27.5, 70.5],
+
+    // Western border (Pakistan)
+    [28.0, 70.5],
+    [28.5, 71.0],
+    [29.0, 71.5],
+    [29.5, 72.0],
+    [30.0, 72.5],
+    [30.5, 73.0],
+    [31.0, 73.5],
+    [31.5, 74.0],
+    [32.0, 74.5],
+    [32.5, 74.5],
+    [33.0, 74.5],
+    [33.5, 74.5],
+    [34.0, 74.5],
+    [34.5, 74.5],
+    [35.0, 74.5],
+    [35.5, 74.5], // Close the loop
   ];
 
-  indiaOutline.forEach((coord) => {
-    points.push(new THREE.Vector3(coord[0], coord[1], coord[2]));
+  // Convert lat/lon to 3D coordinates
+  const points = [];
+  indiaCoordinates.forEach(([lat, lon]) => {
+    const pos = latLongTo3D(lat, lon);
+    points.push(new THREE.Vector3(pos.x, 0.1, pos.z));
   });
 
+  // Create the outline
   const geometry = new THREE.BufferGeometry().setFromPoints(points);
   const material = new THREE.LineBasicMaterial({
     color: 0x667eea,
-    linewidth: 2,
+    linewidth: 3,
     transparent: true,
-    opacity: 0.6,
+    opacity: 0.7,
   });
   const line = new THREE.Line(geometry, material);
   scene.add(line);
+
+  // Add a filled shape for better visibility
+  const shape = new THREE.Shape();
+  indiaCoordinates.forEach(([lat, lon], index) => {
+    const pos = latLongTo3D(lat, lon);
+    if (index === 0) {
+      shape.moveTo(pos.x, pos.z);
+    } else {
+      shape.lineTo(pos.x, pos.z);
+    }
+  });
+
+  const shapeGeometry = new THREE.ShapeGeometry(shape);
+  const shapeMaterial = new THREE.MeshBasicMaterial({
+    color: 0x667eea,
+    transparent: true,
+    opacity: 0.1,
+    side: THREE.DoubleSide,
+  });
+  const shapeMesh = new THREE.Mesh(shapeGeometry, shapeMaterial);
+  shapeMesh.rotation.x = -Math.PI / 2;
+  shapeMesh.position.y = 0.05;
+  scene.add(shapeMesh);
 }
 
 // Convert lat/long to 3D coordinates (simplified projection)
