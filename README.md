@@ -305,7 +305,6 @@ This project presents an **interactive 3D visualization** of Air Quality Index (
 - **WebGL:** Hardware-accelerated graphics rendering
 - **Canvas API:** Dynamic texture generation for labels
 
-
 ---
 
 ## 🚀 How to Run Locally
@@ -362,12 +361,8 @@ npx http-server
 
 ---
 
-
-
 ## 📝 Conclusion
 
 This project successfully demonstrates the application of advanced computer graphics techniques to create a socially meaningful visualization. By transforming complex air quality data into an intuitive 3D representation, it bridges the gap between raw environmental data and actionable public health information.
 
 The visualization not only showcases technical proficiency in 3D graphics programming but also addresses a critical real-world problem—air pollution in India. Through interactive exploration, users can understand pollution patterns, make informed health decisions, and contribute to broader environmental awareness.
-
-
